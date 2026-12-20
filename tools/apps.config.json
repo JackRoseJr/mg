@@ -1,0 +1,38 @@
+{
+  "support": ["qa", "ic", "rm", "dc", "hq", "so"],
+  "games": [
+    {"id": "sim", "name": "Simulator", "icon": "🏭", "tab": null, "tabs": null, "courses": true, "lessons": true,
+     "desc": "Run every line in this industry: start and stop machines, answer alarms, release orders and follow product from raw material to the truck."},
+    {"id": "quality", "name": "Quality", "icon": "✅", "tab": "quality", "courses": true, "lessons": true,
+     "tabs": ["station", "plant", "quality", "iso", "inspect", "kpcreate", "qu", "learn", "tests", "wh", "standards", "kples", "kpdocs", "kpspecs"],
+     "desc": "Inspections, SPC and capability, ISO 9001:2026 audits, warehouse QA, tests and the quality courses taught at this industry's own stations."},
+    {"id": "safety", "name": "Safety", "icon": "⛑", "tab": "safety", "courses": false, "lessons": true,
+     "tabs": ["station", "plant", "safety", "train", "manuals", "standards", "kpsaf", "kpman"],
+     "desc": "Safety audits, hazards and PPE at every station, lockout/tagout, training records, machine manuals and animated safety lessons."},
+    {"id": "make", "name": "Make Something", "icon": "🛠", "tab": "make", "courses": false, "lessons": false,
+     "tabs": ["station", "plant", "orders", "mat", "make", "tools", "standards", "kpspecs", "kpman"],
+     "desc": "Pick a product from this industry's catalogs and make it step by step at the real machines, with engineering calculators and specs."}
+  ],
+  "industries": [
+    {"id": "pipe-valves", "name": "Pipe, Valves & Flow Control", "icon": "🚰",
+     "plants": ["valve", "flange", "fitting", "hdpe", "fab", "coat", "util", "mod", "pvc", "pmill", "va", "ve", "py"], "park": []},
+    {"id": "fasteners-tooling", "name": "Fasteners, Bearings & Tooling", "icon": "🔩",
+     "plants": ["fast", "brg", "hw", "prs", "drl"], "park": ["mq", "mc"]},
+    {"id": "meters-utilities", "name": "Meters & Utilities", "icon": "📟",
+     "plants": ["meter", "mtl", "gu", "wt", "ww", "pg", "td"], "park": []},
+    {"id": "energy", "name": "Energy", "icon": "⚡",
+     "plants": ["up", "mid", "ref"], "park": ["en"]},
+    {"id": "metals-mining", "name": "Metals & Mining", "icon": "⛏",
+     "plants": ["min", "scr", "stl"], "park": ["mp", "mt"]},
+    {"id": "building-materials", "name": "Building Materials", "icon": "🧱",
+     "plants": ["lum", "cem", "con", "wwk", "gls", "agg", "for"], "park": ["cp"]},
+    {"id": "automotive-ev", "name": "Automotive & EV", "icon": "🚗",
+     "plants": ["evc", "eva", "evr", "eng", "veh", "svc"], "park": ["tr", "tv"]},
+    {"id": "electronics", "name": "Electronics", "icon": "🔌",
+     "plants": [], "park": ["ee", "el"]},
+    {"id": "chemicals-life-sciences", "name": "Chemicals & Life Sciences", "icon": "🧪",
+     "plants": [], "park": ["cl", "ch", "pr"]},
+    {"id": "food-consumer", "name": "Food & Consumer", "icon": "🥫",
+     "plants": [], "park": ["ft", "fc"]}
+  ]
+}

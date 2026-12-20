@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manufacturing Point: industry apps</title>
+<meta name="description" content="Manufacturing Point split into small industry apps that load fast: pipe and valves, fasteners and tooling, meters and utilities, energy, metals and mining, building materials, automotive and EV, electronics, chemicals and life sciences, food and consumer. Each has Simulator, Quality, Safety and Make Something games.">
+<meta name="author" content="Jack Orville Rose Jr.">
+<meta name="theme-color" content="#111a24">
+<meta property="og:title" content="Manufacturing Point: industry apps">
+<meta property="og:description" content="A 3D industrial campus, split into fast-loading industry apps with Simulator, Quality, Safety and Make Something games.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="hub/hub.css">
+<script src="hub/pad.js"></script>
+</head>
+<body>
+<header>
+  <h1><a href="#home">Manufacturing Point</a></h1>
+</header>
+<div class="lib">
+  <aside>
+    <a class="home" href="#home">Home</a>
+    <input id="q" type="search" placeholder="Search by industry or game" aria-label="Search the apps" autocomplete="off">
+    <nav id="side" aria-label="Industries"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+    <div id="view"></div>
+    <section id="compare" hidden></section>
+    <noscript><p>The library needs JavaScript. You can also browse the <a href="https://github.com/JackRoseJr/mg">files on GitHub</a>.</p></noscript>
+    <footer>
+      <p>Each industry is its own app with four games: Simulator, Quality, Safety and Make Something. Each one builds only that industry’s sites, so it loads much faster than the full campus.</p>
+      <p>Settings and saved games are kept in this browser. Produced by Jack Orville Rose Jr. <a href="https://github.com/JackRoseJr/mg">Source on GitHub</a></p>
+    </footer>
+  </main>
+</div>
+<div id="legend" aria-hidden="true"><span><b>A</b> Select</span><span><b>B</b> Back</span><span><b>Y</b> Search</span><span><b>LB</b><b>RB</b> Category</span><span><b>Menu</b> Full screen</span></div>
+<p id="dlmsg" role="status"></p>
+<script src="hub/apps.js"></script>
+<script>window.PACKAGES = window.PACKAGES || {};</script>
+<script src="hub/hub.js"></script>
+</body>
+</html>
