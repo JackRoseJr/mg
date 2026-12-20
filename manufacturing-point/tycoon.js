@@ -74,7 +74,7 @@ function buildWorld(){while(root.children.length)root.remove(root.children[0]);c
  const gate=new THREE.Mesh(new THREE.BoxGeometry(16,6,2),new THREE.MeshStandardMaterial({color:0xffcf1f}));gate.position.set(0,3,W/2+20);root.add(gate);
  for(let i=0;i<60;i++){const a=R()*Math.PI*2,r=W/2+40+R()*150;const t=new THREE.Mesh(new THREE.ConeGeometry(3+R()*2,9+R()*5,7),new THREE.MeshStandardMaterial({color:pick([0x2f5a2b,0x3b6b33,0x467a3a])}));t.position.set(Math.cos(a)*r,5,Math.sin(a)*r);t.castShadow=true;root.add(t);}
  G.blds.forEach(b=>b.mesh=meshFor(b));
- const pg=new THREE.CapsuleGeometry(.5,1,3,6);people=new THREE.InstancedMesh(pg,new THREE.MeshStandardMaterial({color:0xffcf1f}),300);people.count=0;root.add(people);
+ const pg=new THREE.CapsuleGeometry(.5,1,3,6);people=new THREE.InstancedMesh(pg,new THREE.MeshStandardMaterial({color:0xffcf1f}),300);people.count=0;people.visible=false;/* no people on the map */root.add(people);
  camera.position.set(W*.6,W*.75+120,W*.9+120);controls.target.set(0,0,0);}
 function signTex(t1,t2,col){const c=document.createElement('canvas');c.width=1024;c.height=200;const x=c.getContext('2d');x.fillStyle='#10161c';x.fillRect(0,0,1024,200);x.fillStyle=col;x.fillRect(0,0,190,200);x.fillStyle='#111';x.font='800 96px Barlow,Arial';x.textAlign='center';x.fillText(t1,95,135);x.textAlign='left';x.fillStyle='#fff';let f=72;x.font=`800 ${f}px Barlow,Arial`;while(x.measureText(t2).width>800&&f>28){f-=4;x.font=`800 ${f}px Barlow,Arial`;}x.fillText(t2,215,125);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 function cellXZ(x,z,w,h){const N=G.size;return [(x+w/2-N/2)*CELL,(z+h/2-N/2)*CELL];}

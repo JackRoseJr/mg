@@ -73,6 +73,7 @@ function finalize(P,list){ // list: [{id,g,o}]
  const n=list.length;if(!n)return;const pg=P.g;
  const L={ring:layer(GEO.ring,IMAT.ring,n,pg),scr:layer(GEO.screen,IMAT.screen,n,pg),bod:layer(GEO.body,IMAT.body,n,pg),hed:layer(GEO.head,IMAT.head,n,pg),
   scrap:layer(GEO.scrap,IMAT.scrap,n,pg),wip:layer(GEO.wip,IMAT.wip,n*4,pg),vap:layer(GEO.vap,IMAT.vap,n*3,pg)};
+ L.bod.visible=false;L.hed.visible=false; // no operator figures: the station animates on its own
  const rec={pg,L,list,t:Math.random()*99,scrap:list.map(x=>x.o.rnd*.5),wip:list.map(x=>x.o.rnd2*3),wk:list.map(()=>0),dirty:true};
  list.forEach((x,i)=>{x.i=i;x.g.updateMatrix();});plants.set(P.id,rec);return rec;}
 function tick(dt,vis,keep){ // vis: id -> state string ; keep(rec): false skips plants far from the camera

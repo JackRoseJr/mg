@@ -168,8 +168,10 @@ function hazardBorder(g,w,d,cz=0){const t=.14;[[0,cz-d/2,w,t],[0,cz+d/2,w,t],[-w
 function guardFence(g,x0,z0,x1,z1,h=2,gapFront=0){const sides=[[x0,z0,x1,z0],[x1,z0,x1,z1],[x0,z1,x0,z0]];if(!gapFront)sides.push([x1,z1,x0,z1]);else{const mx=(x0+x1)/2;sides.push([x1,z1,mx+gapFront/2,z1],[mx-gapFront/2,z1,x0,z1]);}
  sides.forEach(([a,b,c,d])=>{const L=Math.hypot(c-a,d-b);const n=Math.max(1,Math.round(L/1.4));for(let i=0;i<=n;i++){const t=i/n;B(g,.06,h,.06,M.yellow,a+(c-a)*t,0,b+(d-b)*t);}const pm=mk(G.plane(L,h-.25,.5),M.guard,g,(a+c)/2,.15+(h-.25)/2,(b+d)/2,0,-Math.atan2(d-b,c-a),0);pm.castShadow=false;});}
 function pipeRun(g,pts,r,mat){for(let i=0;i<pts.length-1;i++){const a=new THREE.Vector3(...pts[i]),b=new THREE.Vector3(...pts[i+1]);const L=a.distanceTo(b);const m=mk(G.cyl(r,r,L,10),mat,g);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());mk(G.sph(r*1.15,10,8),mat,g,b.x,b.y,b.z);}}
-function worker(p,vest=0xd9f23a,hat=0xf2c200,x=0,z=0,ry=0){const w=grp(p,x,0,z,ry);const body=mergeGeometries([part(G.box(.42,.58,.24),vest,0,1.18,0),part(G.box(.4,.16,.23),0x2a3440,0,.83,0),part(G.sph(.11,12,10),0xc69a7a,0,1.62,0),part(G.sph(.135,12,8),hat,0,1.69,0,0,0,0,1,.75,1),part(G.cyl(.16,.16,.02,14),hat,0,1.66,.02),part(G.box(.44,.04,.25),0xd8d8d8,0,1.1,0)]);
- const bm=mk(body,M.vc,w);bm.castShadow=true;const legs=[],arms=[];for(const s of [-1,1]){const l=grp(w,s*.1,.84,0);mk(G.box(.14,.8,.16),M.navy,l,0,-.4,0);B(l,.15,.1,.26,M.black,0,-.84,.04);legs.push(l);const a=grp(w,s*.27,1.42,0);mk(vcol(G.box(.1,.56,.12),vest),M.vc,a,0,-.27,0);arms.push(a);}
+// No people: worker() keeps its place in every scene (walk routes, carts, guides, the walk-mode player) but draws nothing.
+// The group can never be made visible, so anything attached to it (clipboards, ties) stays hidden too. Machines and products still animate.
+function noPerson(g){Object.defineProperty(g,'visible',{configurable:true,get:()=>false,set:()=>{}});return g;}
+function worker(p,vest=0xd9f23a,hat=0xf2c200,x=0,z=0,ry=0){const w=noPerson(grp(p,x,0,z,ry));const legs=[],arms=[];for(const s of [-1,1]){legs.push(grp(w,s*.1,.84,0));arms.push(grp(w,s*.27,1.42,0));}
  dyn(w);return {g:w,legs,arms};}
 
 // ---------- product geometries ----------
@@ -1274,7 +1276,7 @@ const NPC={list:[],body:[],legL:null,legR:null,armL:null,armR:null};
 function npcBuild(){const max=520;const bodyGeo=(vest,hat,office)=>mergeGeometries([part(G.box(.42,.58,.24),vest,0,1.18,0),part(G.box(.4,.16,.23),0x2a3440,0,.83,0),part(G.sph(.11,10,8),0xc69a7a,0,1.62,0),part(G.sph(.135,10,6),hat,0,office?1.67:1.69,0,0,0,0,1,office?.6:.75,1)].concat(office?[]:[part(G.cyl(.16,.16,.02,12),hat,0,1.66,.02),part(G.box(.44,.04,.25),0xd8d8d8,0,1.1,0)]));
  ROLE.forEach((r,i)=>{const im=new THREE.InstancedMesh(bodyGeo(r[1],r[2],i===4),M.vc,max);im.count=0;im.castShadow=true;im.userData.keep=true;im.frustumCulled=false;scene.add(im);NPC.body.push(im);});
  const leg=vcol(G.box(.15,.8,.17).clone().translate(0,-.4,0),0x2a3440),arm=vcol(G.box(.1,.58,.12).clone().translate(0,-.29,0),0x55606b);['legL','legR','armL','armR'].forEach(k=>{const im=new THREE.InstancedMesh(k.startsWith('leg')?leg:arm,M.vc,max*1);im.count=0;im.castShadow=true;im.userData.keep=true;im.frustumCulled=false;scene.add(im);NPC[k]=im;});
- const add=(pid,pts,role,y)=>{if(NPC.list.length>=max)return;NPC.list.push({pid,pts,role,y:y||0,ph:Math.random()*100,spd:1+Math.random()*.4,seg:0,t:Math.random(),name:SIM.nameOf(31000+NPC.list.length)});};
+ const add=(pid,pts,role,y)=>{return;/* no people on the maps */if(NPC.list.length>=max)return;NPC.list.push({pid,pts,role,y:y||0,ph:Math.random()*100,spd:1+Math.random()*.4,seg:0,t:Math.random(),name:SIM.nameOf(31000+NPC.list.length)});};
  D.PLANTS.forEach(p=>{const st=p.stations.map(s=>WS.st[s.id]).filter(Boolean);if(!st.length)return;const pts=st.map(w=>{const v=new THREE.Vector3(0,0,(w.fcz||0)+3.4);w.g.localToWorld(v);return [v.x,v.z];});const n=Math.max(2,Math.min(14,Math.round(((D.HEAD[p.id]||[8])[0]+(D.HEAD[p.id]||[0,0,0,8])[3])/8)));
   for(let i=0;i<n;i++){const role=p.bld==='office'||p.bld==='datacenter'?(i%5===0?5:4):i%7===0?1:i%5===0?2:i%4===0?3:0;const a=pts[i%pts.length],b=pts[(i*3+1)%pts.length];add(p.id,[a,b],role,p.y||0);}});
  // outdoor walkers on roads
